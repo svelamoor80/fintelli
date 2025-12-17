@@ -18,7 +18,6 @@ export function SimpleNavbar({page=""}: {page?: string}) {
     <header className="sticky top-0 z-50 w-full bg-white shadow-sm">
       <nav className="mx-auto flex max-w-7xl items-center justify-between p-4 lg:px-6">
         
-        {/* Logo/Brand Name */}
         <div className="flex items-center space-x-3">
             <div className="w-10 aspect-square w-10 h-10 bg-gradient-to-br from-blue-600 to-purple-600 rounded-lg flex items-center justify-center">
                 <TrendingUp color='white'/>
