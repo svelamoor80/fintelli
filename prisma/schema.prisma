@@ -14,4 +14,23 @@ model User {
   createdAt     DateTime  @default(now())
   updatedAt     DateTime  @updatedAt
 
+  accounts      Account[]
+}
+
+enum AccountType {
+    CHECKING,
+    SAVINGS,
+    CREDIT_CARD
+}
+
+model Account {
+    id           String       @id @default(cuid())
+    userId       String
+    user         User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+    account_name String
+    type         AccountType
+    balance      Decimal      @db.Decimal(10,2)
+    currency     String       @default("USD")
+    createAt     DateTime     @default(now())
+    updatedAt    DateTime     @updatedAt
 }
