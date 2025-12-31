@@ -15,11 +15,12 @@ model User {
   updatedAt     DateTime  @updatedAt
 
   accounts      Account[]
+  transactions  Transaction[]
 }
 
 enum AccountType {
-    CHECKING,
-    SAVINGS,
+    CHECKING
+    SAVINGS
     CREDIT_CARD
 }
 
@@ -33,4 +34,49 @@ model Account {
     currency     String       @default("USD")
     createAt     DateTime     @default(now())
     updatedAt    DateTime     @updatedAt
+
+    transactions Transaction[]
+}
+
+model Transaction {
+    id          String @id @default(cuid())
+    userId      String
+    user        User @relation(fields: [userId], references: [id], onDelete: Cascade)
+    
+    accountId   String
+    account     Account @relation(fields: [accountId], references: [id], onDelete: Cascade)
+
+    categoryId  String?
+    category    Category? @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+
+    amount      Decimal @db.Decimal(10,2)
+    description String?
+    date        DateTime
+    type        TransactionType
+
+    merchant    String?
+    notes       String?
+    receiptUrl  String?
+
+    createAt    DateTime @default(now())
+    updatedAt   DateTime @updatedAt
+
+    @@index([userId, date])
+    @@index([accountId])
+    @@index([categoryId])
+}
+
+enum TransactionType {
+    INCOME
+    EXPENSE
+}
+
+
+model Category {
+  id            String    @id @default(cuid())
+  name          String    @unique
+  icon          String?
+  color         String?
+  
+  transactions  Transaction[]
 }
